@@ -36,6 +36,22 @@ Because the vectors have unit length, cosine similarity is a plain dot product, 
 
 **Observation:** search always returns something, even when no document can answer. Relevant questions scored about 0.5 to 0.8 and the unrelated one about 0.1. Cat questions that the documents do not cover are likely to land in between, so a single score threshold is not enough. This is why the project adds an evaluation set and guardrails.
 
+## Example answers (RAG)
+
+```
+Question: Why do cat eyes shine in the dark?
+Answer:   Cat eyes shine in the dark because of the tapetum lucidum, a reflective
+          layer behind the retina that bounces light back through the retina so it
+          gets a second chance to be detected [cat_senses.txt #0].
+Retrieved: cat_senses.txt #0, cat_senses.txt #1, cat_behavior.txt #4
+
+Question: How long is a cat pregnant?
+Answer:   I can't find this in the documents.
+```
+
+The second question is answerable from general knowledge, but the documents do not contain it, so the assistant refuses instead of guessing.
+
+
 ## Project structure
 
 ```
@@ -111,7 +127,7 @@ The five articles in `data/raw/` are short texts about cats, written with AI ass
 - [x] Paragraph loader
 - [x] Embeddings and semantic search
 - [x] LLM wrapper
-- [ ] RAG: grounded answers with source citations and a refusal when the answer is not in the documents
+- [x] RAG: grounded answers with source citations and a refusal when the answer is not in the documents
 - [ ] Better chunking strategies
 - [ ] Guardrails: input checks, defence against prompt injection in documents, output checks
 - [ ] Evaluation set and metrics (retrieval hit rate, answer quality)
