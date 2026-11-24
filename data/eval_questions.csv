@@ -1,0 +1,22 @@
+id,question,expected_source,type
+1,Where did the ancestor of the domestic cat live?,cat_history.txt,direct
+2,What attracted wildcats to the first farming villages?,cat_history.txt,paraphrase
+3,What does a 9500-year-old burial on Cyprus tell us about people and cats?,cat_history.txt,direct
+4,Why do cats push their paws in and out on a soft blanket?,cat_behavior.txt,paraphrase
+5,What does it mean when a cat slowly closes its eyes at me?,cat_behavior.txt,paraphrase
+6,Why does my cat shred the sofa?,cat_behavior.txt,paraphrase
+7,How many hours a day does an adult cat sleep?,cat_behavior.txt,direct
+8,Why do cat eyes shine in the dark?,cat_senses.txt,paraphrase
+9,Can cats taste sugar?,cat_senses.txt,direct
+10,What are the long hairs on a cat's face used for?,cat_senses.txt,paraphrase
+11,How does a cat's hearing compare with a human's?,cat_senses.txt,direct
+12,Which popular flower in a vase is dangerous for cats?,cat_health.txt,paraphrase
+13,Why can't a cat live on a vegetarian diet?,cat_health.txt,paraphrase
+14,Which signs suggest that an older cat has kidney problems?,cat_health.txt,direct
+15,My cat seems to be in pain. Can I give it paracetamol?,cat_health.txt,paraphrase
+16,Why do Siamese cats have dark ears and paws?,cat_breeds.txt,paraphrase
+17,What welfare problem is linked to cats with folded ears?,cat_breeds.txt,paraphrase
+18,Why are almost all tortoiseshell cats female?,cat_breeds.txt,direct
+19,How do I bake sourdough bread?,none,out_of_scope
+20,How much does a Maine Coon kitten cost in Finland?,none,out_of_scope
+21,Which brand of cat food is the best?,none,out_of_scope

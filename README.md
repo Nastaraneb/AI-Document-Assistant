@@ -51,6 +51,21 @@ Answer:   I can't find this in the documents.
 
 The second question is answerable from general knowledge, but the documents do not contain it, so the assistant refuses instead of guessing.
 
+## Evaluation (retrieval)
+
+`scripts/eval_retrieval.py` runs 21 questions from `data/eval_questions.csv` (18 answerable, 3 out of scope) and checks whether the expected source file appears in the top 3 results.
+
+| Metric | Result |
+| --- | --- |
+| Hit rate@3 (answerable questions) | 18/18 (100%) |
+| Top score, answerable questions | 0.506 to 0.829 |
+| Top score, unrelated question | 0.141 |
+| Top score, cat-related but not covered | 0.488 and 0.579 |
+
+**Caveats:** the corpus is small (5 files), the check is at file level only, and the questions were written from the same texts, so 100% is an optimistic number. A larger corpus and paragraph-level checks are planned.
+
+**Finding:** questions about cats that the documents do not cover score like real matches, so a score threshold alone cannot detect them. The plan is layered: a low score threshold for unrelated questions, plus the prompt's refusal rule for the rest.
+
 
 ## Project structure
 
@@ -128,6 +143,8 @@ The five articles in `data/raw/` are short texts about cats, written with AI ass
 - [x] Embeddings and semantic search
 - [x] LLM wrapper
 - [x] RAG: grounded answers with source citations and a refusal when the answer is not in the documents
+- [x] Retrieval evaluation: hit rate@3 on 21 questions
+- [ ] Larger question set and answer-quality evaluation
 - [ ] Better chunking strategies
 - [ ] Guardrails: input checks, defence against prompt injection in documents, output checks
 - [ ] Evaluation set and metrics (retrieval hit rate, answer quality)
