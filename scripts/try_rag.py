@@ -14,3 +14,4 @@ while True:
     result = answer(question, chunks, vectors)
     print("\n" + result["answer"])
     print("Retrieved:", ", ".join(result["sources"]))
+    print("Answered by:", result["layer"])

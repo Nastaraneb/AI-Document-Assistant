@@ -2,6 +2,8 @@ import numpy as np
 
 from docassist.llm import ask_llm
 from docassist.search import search
+MIN_SCORE = 0.3
+REFUSAL = "I can't find this in the documents."
 
 SYSTEM_PROMPT = """
 You are an assistant that answers questions about a set of documents. Keep answers short and clear.
@@ -25,8 +27,12 @@ def build_user_message(question: str, hits: list[tuple[float, dict]]) -> str:
 
 
 def answer(question: str, chunks: list[dict], vectors: np.ndarray, k: int = 3) -> dict:
-    """Retrieve, build the prompt, ask the LLM, and return the answer with its sources."""
+    """Retrieve, refuse early if nothing is close, otherwise ask the LLM."""
     hits = search(question, chunks, vectors, k=k)
-    reply = ask_llm(SYSTEM_PROMPT, build_user_message(question, hits))
     sources = [f"{c['source']} #{c['paragraph']}" for _, c in hits]
-    return {"answer": reply, "sources": sources}
+
+    if hits[0][0] < MIN_SCORE:
+        return {"answer": REFUSAL, "sources": sources, "layer": "score check"}
+
+    reply = ask_llm(SYSTEM_PROMPT, build_user_message(question, hits))
+    return {"answer": reply, "sources": sources, "layer": "LLM"}
