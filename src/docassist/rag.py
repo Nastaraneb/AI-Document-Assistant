@@ -2,6 +2,7 @@ import numpy as np
 
 from docassist.llm import ask_llm
 from docassist.search import search
+from docassist.guardrails import check_output
 MIN_SCORE = 0.3
 REFUSAL = "I can't find this in the documents."
 
@@ -35,4 +36,9 @@ def answer(question: str, chunks: list[dict], vectors: np.ndarray, k: int = 3) -
         return {"answer": REFUSAL, "sources": sources, "layer": "score check"}
 
     reply = ask_llm(SYSTEM_PROMPT, build_user_message(question, hits))
+
+    ok, reason = check_output(reply, REFUSAL, set(sources))
+    if not ok:
+        return {"answer": REFUSAL, "sources": sources, "layer": f"output guard: {reason}"}
+
     return {"answer": reply, "sources": sources, "layer": "LLM"}
