@@ -11,6 +11,8 @@ dependencies = [
     "sentence-transformers",
     "anthropic",
     "python-dotenv",
+    "fastapi",
+    "uvicorn",
 ]
 
 [tool.setuptools.packages.find]

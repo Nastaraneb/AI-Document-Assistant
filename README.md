@@ -67,6 +67,18 @@ The second question is answerable from general knowledge, but the documents do n
 **Finding:** questions about cats that the documents do not cover score like real matches, so a score threshold alone cannot detect them. The plan is layered: a low score threshold for unrelated questions, plus the prompt's refusal rule for the rest.
 
 
+## Run the API
+
+```
+uvicorn docassist.api:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs.
+
+- `GET /health` returns `{"status": "ok"}`
+- `POST /ask` with `{"question": "..."}` returns `{answer, sources, layer}`.
+  `sources` lists the retrieved paragraphs, not necessarily the ones cited in the answer.
+
 ## Project structure
 
 ```
