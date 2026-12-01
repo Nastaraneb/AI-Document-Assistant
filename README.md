@@ -19,11 +19,9 @@ Indexing (once)
   data/raw/*.txt -> paragraphs (chunks) -> embeddings (kept in memory)
 
 Question
-  question -> embedding -> cosine similarity with every chunk -> top-k chunks
-                                                                    |
-                              next step: prompt with sources -> LLM -> answer + citations
-```
-
+question -> embedding -> cosine similarity with every chunk -> top-k chunks
+          -> score check -> prompt with sources -> LLM -> output guard
+          -> answer + citations
 Because the vectors have unit length, cosine similarity is a plain dot product, so the whole search is one matrix multiplication.
 
 ## Example results (semantic search)
@@ -66,6 +64,15 @@ The second question is answerable from general knowledge, but the documents do n
 
 **Finding:** questions about cats that the documents do not cover score like real matches, so a score threshold alone cannot detect them. The plan is layered: a low score threshold for unrelated questions, plus the prompt's refusal rule for the rest.
 
+## Guardrails
+
+Three layers, so one failure doesn't break everything:
+
+1. **Score check (code):** if the best match scores below 0.3, refuse without calling the LLM.
+2. **Prompt rules:** answer only from the context, cite exact labels, refuse otherwise.
+3. **Output guard (code):** reject answers with no citation or an invented one.
+
+Each answer reports which layer produced it (`layer` field).
 
 ## Run the API
 
@@ -79,6 +86,14 @@ Then open http://127.0.0.1:8000/docs.
 - `POST /ask` with `{"question": "..."}` returns `{answer, sources, layer}`.
   `sources` lists the retrieved paragraphs, not necessarily the ones cited in the answer.
 
+
+## Agent (in progress)
+
+`run_agent` implements the tool-calling loop: the model requests a tool, my code
+runs it, the result goes back to the model, repeated for at most 5 rounds.
+So far it is demonstrated with a toy `count_words` tool. Connecting it to
+document search (`search_documents`) is the next step.
+
 ## Project structure
 
 ```
@@ -89,11 +104,15 @@ AI-Document-Assistant/
     embedder.py       local embedding model
     search.py         top-k semantic search
     llm.py            Claude API wrapper
+    api.py: FastAPI app (`GET /health`, `POST /ask`)
+    agent.py: generic tool-calling loop (`run_agent`) with a maximum number of rounds
   scripts/
     try_search.py     interactive semantic search
     try_llm.py        one-off LLM call
+    try_agent.py: demo of the agent loop with a toy tool
   tests/
     test_text_utils.py
+    test_api.py: API tests with the pipeline mocked
   data/
     raw/              the sample documents
     SOURCES.md        where the data comes from
